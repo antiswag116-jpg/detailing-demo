@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блик — демо-сайт детейлинг-центра</title>
+<style>
+:root{--bg:#ffffff;--panel:#f4f6f9;--line:#d5dbe4;--text:#12161d;--mute:#545f6e;--acc:#1552d8;--ink:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+.demo{background:var(--acc);color:var(--ink);font-size:14px;text-align:center;padding:6px 12px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--acc);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;line-height:1;padding:16px 24px;border:0;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1{font-size:clamp(36px,6.4vw,72px);line-height:1.04;letter-spacing:-.025em;max-width:15ch}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.015em;margin-bottom:10px}
+.sub{color:var(--mute);max-width:56ch}
+.hero{padding-top:40px;padding-bottom:20px}
+.hero .sub{margin:18px 0 28px;font-size:19px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.car{width:100%;height:auto;margin-top:28px;display:block}
+.sweep{animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%,15%{transform:translateX(-300px)}70%,100%{transform:translateX(1100px)}}
+section{padding:64px 0}
+.ba{position:relative;margin-top:28px;height:340px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.ba div{position:absolute;inset:0}
+.after{background:linear-gradient(115deg,#05070a 0 38%,#3a4656 47%,#aab8cb 50%,#232c39 55%,#07090d 75%)}
+.before{background:repeating-radial-gradient(circle at 30% 40%,transparent 0 9px,rgba(255,255,255,.07) 10px,transparent 11px),repeating-radial-gradient(circle at 70% 65%,transparent 0 13px,rgba(255,255,255,.06) 14px,transparent 15px),linear-gradient(115deg,#24282e,#4a5058 50%,#2a2e34);clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;margin-left:-1px}
+.ba b{position:absolute;color:#fff;bottom:14px;background:rgba(0,0,0,.65);padding:5px 12px;border-radius:8px;font-size:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+.calc{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+fieldset{border:0;margin-bottom:22px}
+legend{font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.srv label{cursor:pointer}
+.chips input,.srv input{position:absolute;opacity:0}
+.chips span{display:block;background:#fff;padding:11px 16px;border:1px solid var(--line);border-radius:10px}
+.chips input:checked+span{background:var(--acc);color:var(--ink);border-color:var(--acc);font-weight:700}
+.srv{display:grid;gap:8px}
+.srv span{background:#fff;display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.srv small{display:block;color:var(--mute)}
+.srv em{font-style:normal;white-space:nowrap;font-weight:700}
+.srv input:checked+span{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.chips input:focus-visible+span,.srv input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.sum{position:sticky;top:16px}
+.total{font-size:40px;font-weight:800;color:var(--acc);line-height:1.2}
+.sum .field{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
+.sum input,.sum select{width:100%;margin-top:4px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit;color-scheme:light}
+.sum .btn{width:100%;margin-top:18px}
+.err{color:#b3261e;font-size:14px;min-height:22px;margin-top:8px}
+.ticket{display:none;margin-top:16px;border:1px dashed var(--acc);border-radius:12px;padding:16px;font-size:15px;overflow-wrap:anywhere}
+.ticket strong{display:block;color:var(--acc);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--line);padding-top:14px}
+.steps li:before{content:counter(s,decimal-leading-zero);color:var(--acc);font-weight:800;font-size:28px;display:block}
+.steps p{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:15px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.sum{position:static}.steps{grid-template-columns:1fr 1fr}section{padding:44px 0}.ba{height:240px}header .btn{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sweep{animation:none;display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демонстрационный сайт — название, цены и сроки приведены для примера</div>
+<header class="wrap">
+  <a class="logo" href="#" data-name>Блик</a>
+  <a class="btn" href="#calc">Записаться</a>
+</header>
+
+<main>
+<div class="hero wrap">
+  <h1>Кузов и салон в порядке, цена известна заранее</h1>
+  <p class="sub">Выберите класс машины и услуги: сайт сразу покажет ориентир по стоимости и времени. Точную цену мастер назовёт после осмотра.</p>
+  <div class="acts">
+    <a class="btn" href="#calc">Рассчитать стоимость</a>
+    <a class="btn ghost" href="#result">Посмотреть разницу</a>
+  </div>
+  <svg class="car" viewBox="0 0 1100 340" role="img" aria-label="Силуэт автомобиля с бликом света на кузове">
+    <defs>
+      <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8cf0"/><stop offset=".45" stop-color="#1a4fc4"/><stop offset=".62" stop-color="#3d74e6"/><stop offset="1" stop-color="#0b2a75"/></linearGradient>
+      <linearGradient id="shine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="body"><path id="shape" d="M70 250C62 215 80 192 130 182L285 160C350 100 430 66 560 64C690 62 770 95 850 155L985 175C1040 188 1055 215 1045 252L960 262A90 90 0 0 0 780 262L350 262A90 90 0 0 0 170 262Z"/></clipPath>
+    </defs>
+    <ellipse cx="555" cy="312" rx="500" ry="16" fill="#12161d" opacity=".14"/>
+    <use href="#shape" fill="url(#paint)" stroke="#0b2a75" stroke-width="2"/>
+    <path d="M340 158C395 108 460 86 545 84L550 154ZM575 84C670 84 735 108 800 156L580 154Z" fill="#1c2738" stroke="#0b2a75" stroke-width="2"/>
+    <path d="M110 205C320 180 760 182 1030 205" fill="none" stroke="#bcd0ff" stroke-width="2" opacity=".6"/>
+    <g clip-path="url(#body)"><g class="sweep"><path d="M80 0h130L90 340H-40Z" fill="url(#shine)"/></g></g>
+    <path d="M1000 190l40 14-5 14-40-8Z" fill="#ffd66b"/><path d="M80 200l32-8 2 18-36 6Z" fill="#ff5b4d"/>
+    <g fill="#07080a" stroke="#3a424e" stroke-width="10"><circle cx="260" cy="258" r="68"/><circle cx="870" cy="258" r="68"/></g>
+    <g fill="none" stroke="#aab6c6" stroke-width="7"><circle cx="260" cy="258" r="38"/><circle cx="870" cy="258" r="38"/><path d="M260 220v76M222 258h76M870 220v76M832 258h76"/></g>
+  </svg>
+</div>
+
+<section id="result" class="wrap">
+  <h2>Что меняет полировка</h2>
+  <p class="sub">Потяните за линию. Это иллюстрация эффекта; на сайте центра здесь будут фотографии его работ.</p>
+  <div class="ba" id="ba">
+    <div class="after"></div><div class="before"></div><i></i>
+    <b style="left:14px">До</b><b style="right:14px">После</b>
+    <input type="range" min="0" max="100" value="50" aria-label="Граница между «до» и «после»">
+  </div>
+</section>
+
+<section id="calc" class="wrap">
+  <h2>Расчёт и запись</h2>
+  <p class="sub">Отметьте, что нужно сделать.</p>
+  <form class="calc" id="form" novalidate>
+    <div class="panel">
+      <fieldset><legend>Класс автомобиля</legend><div class="chips" id="cars"></div></fieldset>
+      <fieldset style="margin:0"><legend>Услуги</legend><div class="srv" id="services"></div></fieldset>
+    </div>
+    <div class="panel sum">
+      <div aria-live="polite">
+        <div class="total" id="total"></div>
+        <div class="sub" id="time"></div>
+      </div>
+      <label class="field">Марка и модель<input name="model" autocomplete="off"></label>
+      <label class="field">Ваше имя<input name="name" autocomplete="off"></label>
+      <label class="field">Телефон<input name="phone" type="tel" autocomplete="off"></label>
+      <label class="field">Удобный день<input name="date" type="date"></label>
+      <button class="btn">Отправить заявку</button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="ticket" id="ticket" aria-live="polite"></div>
+    </div>
+  </form>
+</section>
+
+<section class="wrap">
+  <h2>Как проходит работа</h2>
+  <ol class="steps">
+    <li><h3>Заявка</h3><p>Услуги и машина уже указаны, переспрашивать не нужно.</p></li>
+    <li><h3>Осмотр</h3><p>Мастер смотрит кузов и салон и называет точную цену.</p></li>
+    <li><h3>Работа</h3><p>Делаем согласованный объём. Новое — только после вашего согласия.</p></li>
+    <li><h3>Приёмка</h3><p>Вы проверяете результат при дневном свете и забираете машину.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-name>Блик</span> — демонстрационный сайт. Здесь будут адрес, часы работы и телефон центра.</div></footer>
+
+<script>
+// Под конкретный центр меняйте только этот блок
+const NAME = 'Блик';
+const CARS = [['Седан',1],['Кроссовер',1.2],['Внедорожник',1.4],['Минивэн',1.5]];
+// [название, описание, цена для седана в рублях, часов]
+const SERVICES = [
+  ['Комплексная мойка','Кузов, диски, коврики',2500,2],
+  ['Химчистка салона','Сиденья, потолок, пластик',9000,8],
+  ['Полировка кузова','Убирает мелкие царапины и мутность',15000,12],
+  ['Керамическое покрытие','Блеск и защита лака',22000,16],
+  ['Оклейка фар плёнкой','Защита от сколов',4000,2]
+];
+
+const $ = id => document.getElementById(id);
+const form = $('form');
+const money = n => n.toLocaleString('ru-RU') + ' ₽';
+document.querySelectorAll('[data-name]').forEach(e => e.textContent = NAME);
+document.title = NAME + ' — демо-сайт детейлинг-центра';
+$('cars').innerHTML = CARS.map((c,i) => `<label><input type="radio" name="car" value="${i}" ${i?'':'checked'}><span>${c[0]}</span></label>`).join('');
+$('services').innerHTML = SERVICES.map((s,i) => `<label><input type="checkbox" name="srv" value="${i}" ${i===2?'checked':''}><span><span style="all:unset">${s[0]}<small>${s[1]}</small></span><em data-price="${i}"></em></span></label>`).join('');
+
+function state(){
+  const data = new FormData(form);
+  const car = CARS[data.get('car')];
+  const price = s => Math.round(s[2]*car[1]/100)*100;
+  const chosen = data.getAll('srv').map(i => SERVICES[i]);
+  return {car, chosen, price, sum: chosen.reduce((a,s) => a+price(s),0), hours: chosen.reduce((a,s) => a+s[3],0), data};
+}
+function draw(){
+  const s = state();
+  SERVICES.forEach((x,i) => document.querySelector(`[data-price="${i}"]`).textContent = 'от ' + money(s.price(x)));
+  $('total').textContent = s.chosen.length ? 'от ' + money(s.sum) : 'Выберите услугу';
+  $('time').textContent = s.chosen.length ? `Примерно ${s.hours} ч работы` : '';
+}
+form.addEventListener('change', () => { draw(); $('ticket').style.display = 'none'; $('err').textContent = ''; });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const s = state();
+  const name = s.data.get('name').trim(), phone = s.data.get('phone').trim();
+  const problem = !s.chosen.length ? 'Отметьте хотя бы одну услугу.' : !name ? 'Напишите имя.' : phone.replace(/\D/g,'').length < 10 ? 'Проверьте телефон: нужно не меньше 10 цифр.' : '';
+  $('err').textContent = problem;
+  const t = $('ticket');
+  t.style.display = problem ? 'none' : 'block';
+  if (problem) return;
+  const date = s.data.get('date');
+  const rows = [`${name}, ${phone}`, `${s.car[0]} ${s.data.get('model').trim()}`, s.chosen.map(x => x[0]).join(', '), `от ${money(s.sum)}, около ${s.hours} ч`, date ? 'Желаемый день: ' + date.split('-').reverse().join('.') : 'День не выбран'];
+  t.replaceChildren(Object.assign(document.createElement('strong'), {textContent:'Так заявку увидит администратор'}),
+    ...rows.map(r => Object.assign(document.createElement('div'), {textContent:r})),
+    Object.assign(document.createElement('small'), {textContent:'Это демо: заявка никуда не отправлена и не сохранена.'}));
+});
+$('ba').querySelector('input').addEventListener('input', e => $('ba').style.setProperty('--p', e.target.value + '%'));
+draw();
+</script>
+</body>
+</html>
